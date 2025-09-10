@@ -1,0 +1,39 @@
+:root{
+  --primary: #1e3a8a;
+  --muted: #6b7280;
+  --card: #ffffff;
+  --bg: #f3f4f6;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(17,24,39,0.08);
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#111827}
+
+.topbar{background:var(--card);border-bottom:3px solid var(--primary);padding:12px 24px;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand img{height:48px}
+.nav{display:flex;gap:12px;align-items:center}
+.search{display:flex;align-items:center;background:#e5e7eb;padding:8px;border-radius:8px;min-width:240px}
+.search input{border:0;background:transparent;outline:none;color:#111827;width:100%}
+.cart{position:relative;background:var(--primary);padding:8px 12px;border-radius:8px;cursor:pointer;color:white}
+.cart .count{position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;border-radius:999px;padding:2px 6px;font-size:12px}
+
+.menu{background:white;padding:16px;display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e5e7eb}
+.menu a{text-decoration:none;color:#111827;font-weight:500;padding:6px 12px;border-radius:6px;transition:0.2s}
+.menu a:hover{background:var(--primary);color:white}
+
+.container{max-width:1100px;margin:24px auto;padding:0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.card{background:var(--card);border-radius:12px;padding:12px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.card .title{font-weight:600;margin:8px 0 6px}
+.card .price{color:var(--primary);font-weight:700}
+.card .meta{color:var(--muted);font-size:13px;margin-bottom:8px}
+.card .actions{margin-top:auto;display:flex;gap:8px}
+.btn{padding:8px 10px;border-radius:8px;border:0;cursor:pointer}
+.btn.buy{background:var(--primary);color:white}
+.btn.info{background:#eef2ff;color:var(--primary)}
+
+footer{max-width:1100px;margin:28px auto;padding:20px 16px;color:var(--muted);text-align:center}

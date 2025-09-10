@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DTS</title>
+  <link rel="stylesheet" href="Giaodien.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="738433fa-b48c-4417-a67c-e2f5a84e4624.png" alt="Logo">
+      <div>
+        <div style="font-weight:700;font-size:20px;color:var(--primary)">DT Shop</div>
+        <div style="font-size:13px;color:var(--muted)">Bán đồ điện tử này kia....</div>
+      </div>
+    </div>
+
+    <div class="nav">
+      <div class="search">
+        <input id="searchInput" placeholder="Tìm sản phẩm điện tử...">
+      </div>
+      <div class="cart" onclick="openCart()" title="Giỏ hàng">
+        🛒
+        <div class="count" id="cartCount">0</div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="menu">
+    <a href="#">Điện thoại</a>
+    <a href="#">Laptop</a>
+    <a href="#">Phụ kiện</a>
+    <a href="#">Đồng hồ</a>
+    <a href="#">Tablet</a>
+    <a href="#">Máy cũ, thu cũ</a>
+    <a href="#">Màn hình, máy in</a>
+    <a href="#">Sim, thẻ cào</a>
+    <a href="#">Dịch vụ tiện ích</a>
+  </nav>
+
+  <main class="container">
+    <h2>Sản phẩm nổi bật</h2>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    © <span id="year"></span> chưa biết gõ gì...
+  </footer>
+
+  <script>
+    const products = [
+      {id:1,name:'Điện thoại thông minh',price:5590000,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=60'},
+      {id:2,name:'Laptop văn phòng',price:12990000,img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=60'},
+      {id:3,name:'Tai nghe bluetooth',price:890000,img:'https://images.unsplash.com/photo-1518444023705-91e7e7f3a2d4?auto=format&fit=crop&w=800&q=60'},
+      {id:4,name:'Đồng hồ thông minh',price:2990000,img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=60'}
+    ];
+
+    const cart = [];
+    function formatMoney(v){return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+'₫'}
+
+    function renderProducts(list){
+      const grid=document.getElementById('productGrid');
+      grid.innerHTML='';
+      list.forEach(p=>{
+        const card=document.createElement('div');
+        card.className='card';
+        card.innerHTML=`
+          <img src="${p.img}" alt="${p.name}">
+          <div class="title">${p.name}</div>
+          <div class="meta">Hàng có sẵn</div>
+          <div class="price">${formatMoney(p.price)}</div>
+          <div class="actions">
+            <button class="btn buy" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+            <button class="btn info" onclick="viewInfo(${p.id})">Chi tiết</button>
+          </div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function addToCart(id){
+      const p=products.find(x=>x.id===id);
+      const exist=cart.find(x=>x.id===id);
+      if(exist) exist.qty++;
+      else cart.push({id:p.id,name:p.name,price:p.price,img:p.img,qty:1});
+      document.getElementById('cartCount').innerText=cart.reduce((a,b)=>a+b.qty,0);
+    }
+
+    function viewInfo(id){
+      const p=products.find(x=>x.id===id);
+      alert(p.name+'\nGiá: '+formatMoney(p.price));
+    }
+
+    function openCart(){
+      alert('Giỏ hàng hiện có '+cart.length+' loại sản phẩm.');
+    }
+
+    document.getElementById('year').innerText=new Date().getFullYear();
+    renderProducts(products);
+  </script>
+</body>
+</html>
