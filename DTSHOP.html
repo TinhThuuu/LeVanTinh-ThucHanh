@@ -6,10 +6,10 @@
   <title>DTS</title>
   <link rel="stylesheet" href="Giaodien.css">
 </head>
-<body>
+<body>  
   <header class="topbar">
     <div class="brand">
-      <img src="738433fa-b48c-4417-a67c-e2f5a84e4624.png" alt="Logo">
+      <img src="img/f53e7241-dcb5-4485-bf85-6301e55e22c4.jpg" alt="Logo">
       <div>
         <div style="font-weight:700;font-size:20px;color:var(--primary)">DT Shop</div>
         <div style="font-size:13px;color:var(--muted)">Bán đồ điện tử này kia....</div>
@@ -48,35 +48,33 @@
     © <span id="year"></span> chưa biết gõ gì...
   </footer>
 
+  <script src="DataHang.js"></script>
+  <script src="DTSHOP.js"></script>
   <script>
-    const products = [
-      {id:1,name:'Điện thoại thông minh',price:5590000,img:'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=60'},
-      {id:2,name:'Laptop văn phòng',price:12990000,img:'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=60'},
-      {id:3,name:'Tai nghe bluetooth',price:890000,img:'https://images.unsplash.com/photo-1518444023705-91e7e7f3a2d4?auto=format&fit=crop&w=800&q=60'},
-      {id:4,name:'Đồng hồ thông minh',price:2990000,img:'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=60'}
-    ];
-
     const cart = [];
     function formatMoney(v){return v.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",")+'₫'}
 
     function renderProducts(list){
-      const grid=document.getElementById('productGrid');
-      grid.innerHTML='';
-      list.forEach(p=>{
-        const card=document.createElement('div');
-        card.className='card';
-        card.innerHTML=`
-          <img src="${p.img}" alt="${p.name}">
-          <div class="title">${p.name}</div>
-          <div class="meta">Hàng có sẵn</div>
-          <div class="price">${formatMoney(p.price)}</div>
-          <div class="actions">
-            <button class="btn buy" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
-            <button class="btn info" onclick="viewInfo(${p.id})">Chi tiết</button>
-          </div>`;
-        grid.appendChild(card);
-      });
-    }
+  const grid = document.getElementById('productGrid');
+  grid.innerHTML = '';
+  list.forEach(p => {
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <img src="${p.img}" alt="${p.name}">
+      <div class="title">${p.name}</div>
+      <div class="meta">${p.meta || 'Hàng đặt trước'}</div>
+      <div class="price">${formatMoney(p.price)}</div>
+      ${p.note ? ('<div class="note">' + p.note + '</div>') : ''}
+      <div class="actions">
+        <button class="btn buy" onclick="addToCart(${p.id})">Thêm vào giỏ</button>
+        <button class="btn info" onclick="location.href='ChiTietSanPham.html?id=${p.id}'">Chi tiết</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
 
     function addToCart(id){
       const p=products.find(x=>x.id===id);
@@ -88,11 +86,11 @@
 
     function viewInfo(id){
       const p=products.find(x=>x.id===id);
-      alert(p.name+'\nGiá: '+formatMoney(p.price));
+      alert(p.name+'\nGiá: '+ formatMoney(p.price));
     }
 
     function openCart(){
-      alert('Giỏ hàng hiện có '+cart.length+' loại sản phẩm.');
+      alert('Giỏ hàng hiện có '+ cart.length +' loại sản phẩm.');
     }
 
     document.getElementById('year').innerText=new Date().getFullYear();

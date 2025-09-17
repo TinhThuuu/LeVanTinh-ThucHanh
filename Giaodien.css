@@ -19,6 +19,36 @@ body{margin:0;background:var(--bg);color:#111827}
 .search input{border:0;background:transparent;outline:none;color:#111827;width:100%}
 .cart{position:relative;background:var(--primary);padding:8px 12px;border-radius:8px;cursor:pointer;color:white}
 .cart .count{position:absolute;top:-6px;right:-6px;background:#ef4444;color:white;border-radius:999px;padding:2px 6px;font-size:12px}
+.card img {
+  max-width: 65%;
+  max-height: 460px;     /* giới hạn chiều cao */
+  object-fit: contain;   /* giữ nguyên ảnh */
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;        /* căn giữa ảnh */
+}
+.card1 img{
+  max-width: 100%;
+  max-height: 300px;     /* giới hạn chiều cao */
+  object-fit: contain;   /* giữ nguyên ảnh */
+  background: #fff;
+  padding: 12px;
+  border-radius: 12px;
+  display: block;
+  margin: left;        /* căn giữa ảnh */
+}
+.card1{
+  text-align: left;
+}
+.note {
+  background: #f3f4f6;   
+  font-size: 13px;
+  border-radius: 6px;
+  padding: 6px 8px;
+  margin: 6px 0;
+}
 
 .menu{background:white;padding:16px;display:flex;gap:20px;flex-wrap:wrap;border-bottom:1px solid #e5e7eb}
 .menu a{text-decoration:none;color:#111827;font-weight:500;padding:6px 12px;border-radius:6px;transition:0.2s}
